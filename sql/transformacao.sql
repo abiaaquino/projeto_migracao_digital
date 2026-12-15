@@ -29,31 +29,38 @@ SELECT
         WHEN flag_contato_ok AND flag_dificuldade_papel THEN 1
         WHEN flag_contato_ok AND flag_interacao_90d THEN 2
         WHEN flag_contato_ok THEN 3
-        WHEN flag_interacao_90d THEN 4
+        -- sem contato: só o WhatsApp é canal de atendimento que também entrega a fatura
+        WHEN interacao_digital_90d IN ('WhatsApp', 'App e WhatsApp') THEN 4
+        -- sem contato, usou só App ou Agência Virtual: captação passiva no próprio canal
+        WHEN flag_interacao_90d THEN 6
+        -- sem contato e sem nenhum canal digital: visita para quem relata dificuldade
         WHEN flag_dificuldade_papel THEN 5
-        ELSE 6
+        ELSE 7
     END AS cod_segmento,
     CASE cod_segmento
         WHEN 1 THEN '1. Digital - Com dificuldade no papel'
         WHEN 2 THEN '2. Digital - Já usa canais'
         WHEN 3 THEN '3. Digital - Não usa canais'
-        WHEN 4 THEN '4. Atualizar cadastro no atendimento'
+        WHEN 4 THEN '4. Atualizar cadastro no WhatsApp'
         WHEN 5 THEN '5. Visita do leiturista'
-        WHEN 6 THEN '6. Chamada na fatura impressa'
+        WHEN 6 THEN '6. Captação passiva em App/Agência Virtual'
+        WHEN 7 THEN '7. Chamada em fatura impressa'
     END AS segmento,
-    -- frentes de trabalho que rodam em paralelo
-    CASE
-        WHEN cod_segmento IN (1, 2, 3) THEN 'Digital ativo'
-        WHEN cod_segmento = 4 THEN 'Atualização de cadastro'
-        ELSE 'Campo e fatura impressa'
+    -- frentes de trabalho que rodam em paralelo (1 a 3: com contato atualizado; 4 a 7: sem contato atualizado)
+    CASE cod_segmento
+        WHEN 4 THEN 'WhatsApp de atendimento'
+        WHEN 5 THEN 'Campo'
+        WHEN 6 THEN 'Captação passiva'
+        WHEN 7 THEN 'Captação passiva'
+        ELSE 'Digital ativo'
     END AS frente,
     CASE
         WHEN flag_cel_ok AND flag_email_ok THEN 'WhatsApp/SMS + E-mail'
         WHEN flag_cel_ok THEN 'WhatsApp/SMS'
         WHEN flag_email_ok THEN 'E-mail'
         -- sem contato no cadastro: quem conversou pelo WhatsApp pode ter o número registrado na conversa
-        WHEN interacao_digital_90d IN ('WhatsApp', 'App e WhatsApp') THEN 'WhatsApp (confirmar número)'
-        WHEN flag_interacao_90d THEN 'App/Agência (cadastrar contato no acesso)'
+        WHEN interacao_digital_90d IN ('WhatsApp', 'App e WhatsApp') THEN 'WhatsApp (atualização cadastral)'
+        WHEN flag_interacao_90d THEN 'App/Agência (atualização no acesso)'
         ELSE 'Campo / Fatura Impressa'
     END AS canal_prioritario
 FROM base
