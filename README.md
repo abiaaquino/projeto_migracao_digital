@@ -61,6 +61,8 @@ O primeiro corte é ter ou não um contato atualizado (e-mail ou celular). Cada 
 
 ## Painel
 
+**[Abrir o painel no Power BI](https://app.powerbi.com/view?r=eyJrIjoiZjc1NDQzMDEtMzc4Yi00ZDA2LTgxZTItODU1YTIyOTUxMzIwIiwidCI6ImRmNzFmNmJiLWUzY2MtNGY1Yi1iNTMyLTc5ZGUyNjFiNTFhMiJ9)**
+
 O painel tem duas páginas:
 
 - **Diagnóstico:** contato, interação digital e dificuldade com o papel por região, faixa etária e município, além dos segmentos e dos clientes que precisam de visita.
