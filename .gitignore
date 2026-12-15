@@ -7,6 +7,7 @@ data/output/base_tratada.parquet
 *.pbit
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
+*.dax
 
 .venv/
 venv/

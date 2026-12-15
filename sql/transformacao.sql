@@ -1,4 +1,3 @@
--- Case Fatura Digital - Neoenergia Coelba
 -- Cria a base_tratada: uma linha por cliente, com flags, segmento, frente e canal prioritário.
 -- A tabela raw é a aba "Base de clientes" do Excel, carregada pelo notebook.
 
